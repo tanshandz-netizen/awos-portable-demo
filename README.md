@@ -1,5 +1,7 @@
 # AWOS Portable
 
+**简体中文** · [English](README.en.md)
+
 **AWOS 帮多个 AI Agent 围绕同一个开发目标分工、交付和验收。** 例如，给 CLI 加一个命令时，一个 Worker 负责实现，另一个 Worker 按事先约定的接口写集成测试。两边能同时推进，Lead 负责决定怎么拆、什么时候合，以及提交是否满足原始要求。
 
 **[查看双 Worker 演示](DEMO.md)** · 一个 Worker 实现命令，一个 Worker 编写集成测试。测试提前抓到输出缺陷，Lead 只退修实现。
