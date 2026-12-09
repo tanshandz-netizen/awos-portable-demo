@@ -6,6 +6,38 @@
 
 **[See the two-Worker demo](DEMO.en.md)** · One Worker implements a command and another writes integration tests. The test exposes an output bug, and the Lead sends only the implementation back for rework.
 
+## Roles from decision to delivery
+
+**Muse coordinates execution.** The Owner sets the goal and authorizes the scope. Muse hands the approved work to the Lead and follows up on milestones, progress, and blockers. The Lead uses AWOS to split the work, dispatch Workers, integrate their deliverables, and verify the result independently. Muse then reports the verdict and open decisions back to the Owner.
+
+```mermaid
+flowchart TD
+    A["External Advisor"] -.->|Offers independent advice| S["Internal Strategy Expert"]
+    S -.->|Presents options and risks| O["Owner · Decisions and authorization"]
+    O -->|Hands off the approved goal| M["Muse · Execution Coordinator"]
+    M -->|Relays the task and tracks progress| L["Lead · Planning and dispatch"]
+    L --> W1["Worker A · Implementation"]
+    L --> W2["Worker B · Testing"]
+    W1 --> V["Lead · Integration and independent verification"]
+    W2 --> V
+    V -->|Returns the verdict or a blocker| R["Muse · Reports back to the Owner"]
+```
+
+Dashed arrows show advisory input. Solid arrows show the handoffs for approved work and its results.
+
+| Role | Responsibility | What they hand off |
+| --- | --- | --- |
+| **External Advisor** | Offers an independent perspective, flags risks, and suggests alternatives | Advice, evidence, and alternative approaches |
+| **Internal Strategy Expert** | Evaluates the advice against the project's needs and weighs priorities and trade-offs | Options and risks for the Owner to consider |
+| **Owner** | Sets the goal, scope, and budget, and approves material changes | Authorization, limits, and acceptance goals |
+| **Muse · Execution Coordinator** | Relays Owner-approved work, coordinates phase starts, and tracks progress, blockers, and review feedback | A task handoff for the Lead and a status and acceptance summary for the Owner |
+| **Lead** | Verifies authorization, defines file scopes and acceptance criteria, dispatches Workers, and integrates their work | A result ready for review, test evidence, and any rework decision |
+| **Worker · Task Execution** | Implements, tests, or documents work within the assigned scope | File changes, checks run, and a delivery report |
+
+For example, the External Advisor suggests checking real CLI output, and the Internal Strategy Expert turns that advice into an acceptance check. Once the Owner approves the scope, Muse follows up on the handoff, and the Lead assigns implementation to one Worker and integration tests to another. If verification finds a defect, the Lead records which delivery needs rework. Muse reports the reason and any open decisions back to the Owner. [See the two-Worker demo](DEMO.en.md)
+
+This diagram describes how the team works together. AWOS Portable 2.3.0 supplies project-local planning, preflight checks, a ledger, and acceptance tools. The External Advisor, Internal Strategy Expert, and Muse participate through the team's agreed channels.
+
 ## Where multi-agent collaboration helps
 
 | Common problem | How AWOS handles it | What the project gains |
