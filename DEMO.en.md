@@ -4,6 +4,8 @@
 
 A to-do CLI needs a `count` command. One Worker implements the command while another writes integration tests against the agreed interface. The example draws on a newline bug found in an AWOS pilot. The task, Worker reports, and test results below are synthetic.
 
+In the full workflow, Muse supervises delivery, ChatGPT develops the strategy, and Claude uses AWOS to assign work to Codex and record acceptance. When authorized, DeepSeek can contribute text-only test ideas. This page focuses on how two development Workers divide the work and handle rework. [See the full workflow](README.en.md#roles-from-decision-to-delivery)
+
 ## 1. Agree on the interface, then split the work
 
 The Owner sets the requirement. Given three to-do items, `count` should exit with code `0` and write the digit `3` followed by an LF newline to standard output. The Lead records the interface and acceptance criteria in the task orders before dispatch.
